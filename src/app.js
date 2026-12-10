@@ -7,7 +7,6 @@ import AppError from "./pkg/error/error.js";
 import cookieParser from "cookie-parser";
 import { router } from "./route.js";
 import helmet from "helmet";
-import limiterMiddleWare from "./middlewares/limiter.middleware.js";
 
 export async function createApp() {
   const app = express();

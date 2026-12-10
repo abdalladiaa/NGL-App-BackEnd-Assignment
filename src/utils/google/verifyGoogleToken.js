@@ -3,7 +3,7 @@ import config from "../../lib/config/config.js";
 import userError from "../../modules/user/user.error.js";
 import { logger } from "../../pkg/log/logger.js";
 
-const client = new OAuth2Client(config.google.clientId);
+export const client = new OAuth2Client(config.google.clientId);
 
 export const verifyGoogleToken = async (idToken) => {
   try {

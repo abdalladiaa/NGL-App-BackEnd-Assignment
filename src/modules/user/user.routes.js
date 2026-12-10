@@ -3,8 +3,8 @@ import { auth } from "../../middlewares/auth.middleware.js";
 import * as userController from "./user.controller.js";
 import { TokenEnum } from "../../lib/enums/token.enum.js";
 import { uploadSingleFile } from "../../lib/media/multer.js";
-import { fileValidation } from "../../lib/validator/file.validator.js";
 import { UploadTypeEnum } from "../../lib/enums/file-type-enum.js";
+import { fileValidationMiddleWare } from "../../middlewares/validation.middleware.js";
 
 const userRouter = Router();
 
@@ -17,8 +17,9 @@ userRouter.patch(
   "/upload-profile-pic",
   auth(),
   uploadSingleFile("profile-picture", UploadTypeEnum.PROFILE_IMAGE),
-  fileValidation(UploadTypeEnum.PROFILE_IMAGE),
+  fileValidationMiddleWare(UploadTypeEnum.PROFILE_IMAGE),
   userController.uploadProfilePic,
 );
+
 
 export default userRouter;

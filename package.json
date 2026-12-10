@@ -24,12 +24,16 @@
     "express-rate-limit": "^8.7.1",
     "file-type": "^22.2.0",
     "google-auth-library": "^11.1.0",
+    "groq-sdk": "^1.6.0",
     "helmet": "^8.3.0",
-    "ioredis": "^6.0.0",
+    "ioredis": "^6.1.1",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.10.1",
     "multer": "^2.4.0",
     "nodemailer": "^10.0.10",
     "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/nodemailer": "^8.0.2"
   }
 }

@@ -5,7 +5,7 @@ const messageSchema = mongoose.Schema({
     type: String,
     required: true,
     minlength: 1,
-    maxlength: 200,
+    maxlength: 500,
     trim: true,
   },
   receiver: {

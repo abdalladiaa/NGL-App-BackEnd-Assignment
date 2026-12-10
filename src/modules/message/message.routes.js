@@ -5,6 +5,7 @@ import { validateBody } from "../../middlewares/validation.middleware.js";
 import { sendMessageDto } from "./message.dto.js";
 import limiterMiddleWare from "../../middlewares/limiter.middleware.js";
 import { toMs } from "../../utils/times/times.js";
+import { moderate } from "../../middlewares/ai-moderate.middleware.js";
 
 const messageRouter = Router();
 
@@ -16,6 +17,7 @@ messageRouter.post(
   "/",
   validateBody(sendMessageDto),
   auth(),
+  moderate,
   messageController.sendMessage,
 );
 messageRouter.get(

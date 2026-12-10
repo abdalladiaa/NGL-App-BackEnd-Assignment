@@ -3,6 +3,10 @@ import dotenv from "dotenv";
 dotenv.config({ path: [`.${process.env.NODE_ENV}.env`] });
 
 const config = {
+  port: process.env.PORT || 5000,
+  mongoose: {
+    uri: process.env.MONGO_URI,
+  },
   nodeMailer: {
     email: process.env.EMAIL || "",
     password: process.env.EMAIL_PASS || "",
@@ -28,6 +32,9 @@ const config = {
     apiSecret: process.env.CLOUDINARY_API_SECRET,
     cloudName: process.env.CLOUDINARY_CLOUD_NAME,
   },
+  groq:{
+    apiKey:process.env.GROQ_API_KEY
+  }
 };
 
 export default config;

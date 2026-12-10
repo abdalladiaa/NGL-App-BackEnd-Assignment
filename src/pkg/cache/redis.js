@@ -22,7 +22,7 @@ async set(key, value, ttl) {
 }
 
   async get(key) {
-    return this.client.get(key);
+    return this.client.get(JSON.parse(key));
   }
 
   async del(key) {
